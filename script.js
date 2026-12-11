@@ -40,7 +40,7 @@
   });
   if ("mediaSession" in navigator) {
     navigator.mediaSession.metadata = new MediaMetadata({
-      title: "A Waltz for Rogy & Rinu",
+      title: "Rogy & Rinu",
       artist: "16 · 01 · 2027",
       artwork: [{ src: "assets/img/og.jpg", sizes: "1200x630", type: "image/jpeg" }],
     });
@@ -81,11 +81,8 @@
 
   /* ------------------------------------------------------------ countdown */
   const WEDDING = new Date("2027-01-16T11:00:00+05:30");
-  const ENGAGEMENT = new Date("2026-12-26T11:00:00+05:30");
   const cells = { d: $('[data-u="d"]'), h: $('[data-u="h"]'), m: $('[data-u="m"]'), s: $('[data-u="s"]') };
-  const note = $("#cdNote");
   const pad = (n) => String(n).padStart(2, "0");
-  const dayWord = (n) => (n === 1 ? "day" : "days");
   function setCell(k, v) {
     const el = cells[k];
     if (el.textContent === v) return;
@@ -98,7 +95,6 @@
     if (diff <= 0) {
       $("#cdTitle").textContent = "and so it begins";
       ["d", "h", "m", "s"].forEach((k) => setCell(k, "00"));
-      note.textContent = "Happily married · 16 January 2027";
       return;
     }
     const s = Math.floor(diff / 1000);
@@ -106,17 +102,6 @@
     setCell("h", pad(Math.floor((s % 86400) / 3600)));
     setCell("m", pad(Math.floor((s % 3600) / 60)));
     setCell("s", pad(s % 60));
-
-    const toEng = ENGAGEMENT - now;
-    const midnight = (d) => new Date(d.getFullYear(), d.getMonth(), d.getDate());
-    if (toEng > 0) {
-      const days = Math.round((midnight(ENGAGEMENT) - midnight(now)) / 864e5);
-      note.textContent = days === 0 ? "The engagement is today!" : `…and the engagement is just ${days} ${dayWord(days)} away`;
-    } else if (now - ENGAGEMENT < 864e5 / 2) {
-      note.textContent = "The engagement is today!";
-    } else {
-      note.textContent = "Engaged · 26 December 2026";
-    }
   }
   tick();
   setInterval(tick, 1000);
@@ -149,7 +134,7 @@
       title: "Rogy & Rinu — Wedding",
       start: "20270116T053000Z", end: "20270116T090000Z",
       location: "St. Sebastian's Church, Ayarkunnam, Kottayam",
-      details: "Wedding of Rogy Philip & Rinu Sajan, 11:00 AM. Followed by reception at the Parish Hall. Map: https://maps.app.goo.gl/P9gL7pNy48zggSno9",
+      details: "Wedding of Rogy Philip & Rinu Sajan, 11:00 AM. Followed by reception at the Parish Hall. Map: https://maps.app.goo.gl/5KMiBdtzaqwbTm6h6",
     },
   };
   const sheet = $("#sheet");

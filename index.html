@@ -181,8 +181,12 @@
       <div class="door door-l"><div class="paper"></div></div>
       <div class="door door-r"><div class="paper"></div></div>
       <div class="gate-inner">
-        <p class="gate-kicker">You are cordially invited</p>
+        <svg class="gate-cross" viewBox="0 0 40 56" aria-hidden="true">
+          <path d="M17 2h6v14h14v6H23v32h-6V22H3v-6h14z" />
+        </svg>
+        <p class="gate-kicker">With the blessings of Almighty God</p>
         <svg class="gate-sprig" aria-hidden="true"><use href="#sprig" /></svg>
+        <p class="gate-invite">you are warmly invited to celebrate</p>
         <p class="gate-names">Rogy <span>&amp;</span> Rinu</p>
         <button id="seal" class="seal" aria-label="Open the invitation">
           <svg viewBox="0 0 120 120" aria-hidden="true">
@@ -222,7 +226,11 @@
           </svg>
           <span class="seal-hint">tap to open</span>
         </button>
-        <p class="gate-date">26 · 12 · 2026 &nbsp;·&nbsp; 16 · 01 · 2027</p>
+        <div class="gate-dates">
+          <p><span>Engagement</span>26 · 12 · 2026</p>
+          <i aria-hidden="true"></i>
+          <p><span>Wedding</span>16 · 01 · 2027</p>
+        </div>
         <p class="gate-sound">♪ best with sound on</p>
       </div>
     </div>
@@ -230,12 +238,7 @@
     <canvas id="petals" aria-hidden="true"></canvas>
 
     <!-- music -->
-    <audio
-      id="music"
-      src="assets/audio/rogy-rinu-waltz.mp3"
-      loop
-      preload="auto"
-    ></audio>
+    <audio id="music" src="assets/audio/music.mp3" loop preload="auto"></audio>
     <button
       id="musicBtn"
       class="music-btn"
@@ -360,7 +363,10 @@
             <div class="cd-cell"><b data-u="m">00</b><span>Minutes</span></div>
             <div class="cd-cell"><b data-u="s">00</b><span>Seconds</span></div>
           </div>
-          <p class="cd-note reveal" id="cdNote"></p>
+          <p class="cd-note reveal">
+            United in love, surrounded by grace,<br />we invite you to witness
+            the beginning of our forever.
+          </p>
         </div>
       </section>
 
@@ -446,7 +452,7 @@
               <div class="event-actions">
                 <a
                   class="btn"
-                  href="https://maps.app.goo.gl/P9gL7pNy48zggSno9"
+                  href="https://maps.app.goo.gl/5KMiBdtzaqwbTm6h6"
                   target="_blank"
                   rel="noopener"
                   ><svg><use href="#pin" /></svg>Directions</a
@@ -524,7 +530,6 @@
       <footer class="footer">
         <p class="mono">R <span>&amp;</span> R</p>
         <p>26 · 12 · 2026 &nbsp;—&nbsp; 16 · 01 · 2027</p>
-        <p class="credit">Photographs by amen.weddings</p>
       </footer>
     </main>
 

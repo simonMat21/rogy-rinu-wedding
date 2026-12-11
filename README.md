@@ -14,12 +14,8 @@ python -m http.server 5173
 ```
 
 ## Music
-`assets/audio/rogy-rinu-waltz.mp3` is an original waltz in D major (music box, harp, strings).
-It is generated from code by `tools/compose.py`, so it uses no samples and has no copyright issues.
-To change it, edit the melody in that file, then run:
-```
-python tools/compose.py waltz.wav
-ffmpeg -i waltz.wav -b:a 128k assets/audio/rogy-rinu-waltz.mp3
-```
+`assets/audio/music.mp3` plays after the guest taps the seal, and loops.
+To change the song, replace that file with another MP3 that has the same name.
+(`tools/compose.py` generates the original waltz that the site used before, if you ever want it back.)
 
 Photos by amen.weddings.

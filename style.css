@@ -116,11 +116,16 @@ section { position: relative; padding: clamp(70px, 14vw, 130px) var(--pad); text
   text-align: center; padding: 0 30px;
   transition: opacity .6s ease, transform .9s var(--ease);
 }
-.gate-kicker { font-family: var(--sans); font-size: 11px; letter-spacing: .38em; text-transform: uppercase; color: var(--sage-deep); margin: 0; animation: rise 1.2s var(--ease) .2s both; }
-.gate-sprig { width: 150px; height: 42px; color: var(--sage); margin: 18px 0 4px; animation: rise 1.2s var(--ease) .35s both; }
-.gate-names { font-family: var(--script); font-size: clamp(48px, 13.5vw, 92px); line-height: 1.1; white-space: nowrap; margin: 6px 0 26px; color: var(--ink); animation: rise 1.4s var(--ease) .5s both; }
+.gate-kicker { font-family: var(--sans); font-size: 10.5px; letter-spacing: .2em; white-space: nowrap; text-transform: uppercase; color: var(--sage-deep); margin: 0; animation: rise 1.2s var(--ease) .2s both; }
+.gate-sprig { width: 140px; height: 38px; color: var(--sage); margin: 12px 0 8px; animation: rise 1.2s var(--ease) .35s both; }
+.gate-names { font-family: var(--script); font-size: clamp(48px, 13.5vw, 92px); line-height: 1.1; white-space: nowrap; margin: 2px 0 22px; color: var(--ink); animation: rise 1.4s var(--ease) .5s both; }
 .gate-names span { color: var(--gold); font-size: .7em; padding: 0 .1em; }
-.gate-date { font-family: var(--sans); font-size: 12px; letter-spacing: .28em; color: var(--ink-soft); margin: 54px 0 0; animation: rise 1.2s var(--ease) .9s both; }
+.gate-cross { width: 26px; height: 36px; fill: var(--gold); margin-bottom: 16px; animation: rise 1.2s var(--ease) .05s both; filter: drop-shadow(0 1px 0 rgba(255,255,255,.6)); }
+.gate-invite { font-style: italic; font-size: clamp(18px, 5vw, 22px); color: var(--ink-soft); margin: 0; animation: rise 1.2s var(--ease) .45s both; }
+.gate-dates { display: flex; align-items: center; gap: 18px; margin: 52px 0 0; animation: rise 1.2s var(--ease) .9s both; }
+.gate-dates p { margin: 0; font-family: var(--serif); font-size: 19px; letter-spacing: .08em; color: var(--ink); white-space: nowrap; }
+.gate-dates span { display: block; font-family: var(--sans); font-size: 10px; letter-spacing: .3em; text-transform: uppercase; color: var(--sage-deep); margin-bottom: 2px; }
+.gate-dates i { width: 1px; height: 34px; background: var(--gold-soft); }
 .gate-sound { font-family: var(--serif); font-style: italic; font-size: 15px; color: var(--ink-soft); margin: 14px 0 0; opacity: .8; animation: rise 1.2s var(--ease) 1.1s both; }
 
 .seal {
@@ -248,9 +253,9 @@ section { position: relative; padding: clamp(70px, 14vw, 130px) var(--pad); text
   position: relative;
 }
 .arch::after { content: ""; position: absolute; inset: -9px; border-radius: 110px 110px 10px 10px; border: 1px solid rgba(180, 138, 85, .25); }
-.arch-img { width: 100%; height: 100%; border-radius: 94px 94px 3px 3px; background-image: url(assets/img/p1.webp); background-size: 290%; background-repeat: no-repeat; }
-.arch-img.groom { background-position: 6% 25%; }
-.arch-img.bride { background-position: 52% 28%; }
+.arch-img { width: 100%; height: 100%; border-radius: 94px 94px 3px 3px; background-size: 170%; background-repeat: no-repeat; }
+.arch-img.groom { background-image: url(assets/img/groom.webp); background-position: 77% 29%; }
+.arch-img.bride { background-image: url(assets/img/bride.webp); background-position: 25% 19%; }
 .person h3 { font-family: var(--script); font-weight: 400; font-size: clamp(44px, 12vw, 56px); line-height: 1.1; margin: 0 0 10px; }
 .person .parents { font-size: 18px; margin: 0 0 12px; color: var(--ink); }
 .person .house { font-family: var(--sans); font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: var(--ink-soft); line-height: 1.9; margin: 0; }
@@ -276,7 +281,7 @@ section { position: relative; padding: clamp(70px, 14vw, 130px) var(--pad); text
 .cd-cell b.tick { animation: tick .6s var(--ease); }
 .cd-cell span { display: block; margin-top: 8px; font-family: var(--sans); font-size: 9.5px; letter-spacing: .26em; text-transform: uppercase; color: var(--gold-soft); }
 @keyframes tick { from { opacity: .2; transform: translateY(-8px); } to { opacity: 1; transform: none; } }
-.cd-note { font-style: italic; font-size: 19px; margin: 30px 0 0; color: #f3e4cc; }
+.cd-note { font-style: italic; font-weight: 300; font-size: clamp(20px, 5.4vw, 26px); line-height: 1.45; max-width: 560px; margin: 36px auto 0; color: #f6ead6; text-wrap: balance; }
 
 /* ================================================= EVENTS */
 .events { background: var(--ivory); }
