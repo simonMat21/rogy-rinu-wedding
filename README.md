@@ -5,8 +5,7 @@ A static site with no build step: `index.html`, `style.css`, `script.js` and `as
 ## Deploy to Vercel
 1. Push this folder to a GitHub repo, or run `npx vercel` inside it.
 2. In Vercel, choose the **Other** framework preset. Leave the build command empty and keep the output directory as `.`.
-3. After the first deploy, open `index.html` and change `og:image` to the full URL
-   (for example `https://rogy-rinu.vercel.app/assets/img/og.jpg`). WhatsApp needs a full URL to show the photo preview.
+3. The link-preview tags already point to https://rogy-rinu-wedding.vercel.app. If the domain changes, update the `og:` URLs in `index.html`.
 
 ## Run it locally
 ```
