@@ -120,8 +120,8 @@ section { position: relative; padding: clamp(70px, 14vw, 130px) var(--pad); text
 .gate-sprig { width: 140px; height: 38px; color: var(--sage); margin: 12px 0 8px; animation: rise 1.2s var(--ease) .35s both; }
 .gate-names { font-family: var(--script); font-size: clamp(48px, 13.5vw, 92px); line-height: 1.1; white-space: nowrap; margin: 2px 0 22px; color: var(--ink); animation: rise 1.4s var(--ease) .5s both; }
 .gate-names span { color: var(--gold); font-size: .7em; padding: 0 .1em; }
-.gate-cross { width: 26px; height: 36px; fill: var(--gold); margin-bottom: 16px; animation: rise 1.2s var(--ease) .05s both; filter: drop-shadow(0 1px 0 rgba(255,255,255,.6)); }
-.gate-invite { font-style: italic; font-size: clamp(18px, 5vw, 22px); color: var(--ink-soft); margin: 0; animation: rise 1.2s var(--ease) .45s both; }
+.gate-cross { width: 26px; height: 36px; fill: var(--gold); margin-bottom: 18px; animation: rise 1.2s var(--ease) .05s both; filter: drop-shadow(0 1px 0 rgba(255,255,255,.6)); }
+.gate-invite { font-style: italic; font-size: clamp(18px, 5vw, 22px); color: var(--ink-soft); margin: 22px 0 4px; animation: rise 1.2s var(--ease) .45s both; }
 .gate-dates { display: flex; align-items: center; gap: 18px; margin: 52px 0 0; animation: rise 1.2s var(--ease) .9s both; }
 .gate-dates p { margin: 0; font-family: var(--serif); font-size: 19px; letter-spacing: .08em; color: var(--ink); white-space: nowrap; }
 .gate-dates span { display: block; font-family: var(--sans); font-size: 10px; letter-spacing: .3em; text-transform: uppercase; color: var(--sage-deep); margin-bottom: 2px; }
@@ -136,7 +136,7 @@ section { position: relative; padding: clamp(70px, 14vw, 130px) var(--pad); text
 }
 .seal svg { width: 100%; height: 100%; filter: drop-shadow(0 10px 14px rgba(90, 25, 15, .35)) drop-shadow(0 2px 2px rgba(60, 15, 10, .4)); animation: breathe 3.2s ease-in-out 2s infinite; transition: transform .5s var(--ease); }
 .seal:hover svg { transform: scale(1.05) rotate(-4deg); }
-.seal-mono { font-family: var(--script); font-size: 46px; fill: #f3d5c6; fill-opacity: .92; paint-order: stroke; stroke: #5d1a12; stroke-opacity: .35; stroke-width: 1.2; }
+.seal-emblem { filter: drop-shadow(0 -1px 0 rgba(255, 220, 205, .25)); }
 .seal-hint {
   position: absolute; left: 50%; bottom: -30px; transform: translateX(-50%);
   white-space: nowrap; font-family: var(--sans); font-size: 10.5px; letter-spacing: .3em; text-transform: uppercase; color: var(--wax);

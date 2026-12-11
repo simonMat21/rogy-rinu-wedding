@@ -9,34 +9,70 @@
   const musicBtn = $("#musicBtn");
   let wantMusic = true;
 
-  function fadeTo(target, ms = 1800) {
-    const start = audio.volume, t0 = performance.now();
-    const step = (t) => {
-      const k = Math.min(1, (t - t0) / ms);
-      audio.volume = start + (target - start) * k;
-      if (k < 1) requestAnimationFrame(step);
-    };
-    requestAnimationFrame(step);
+  const VOLUME = 0.8;
+  let fadeTimer = null;
+  let retried = false;
+
+  // Fade with setInterval (not requestAnimationFrame: phones pause rAF in the
+  // background, which used to leave the song playing at volume 0), and always
+  // finish at full volume. iOS ignores .volume, which is fine.
+  function fadeIn(ms = 1500) {
+    clearInterval(fadeTimer);
+    const t0 = Date.now();
+    try { audio.volume = 0.15; } catch (_) {}
+    fadeTimer = setInterval(() => {
+      const k = Math.min(1, (Date.now() - t0) / ms);
+      try { audio.volume = 0.15 + (VOLUME - 0.15) * k; } catch (_) {}
+      if (k >= 1) clearInterval(fadeTimer);
+    }, 50);
+    setTimeout(() => { clearInterval(fadeTimer); try { audio.volume = VOLUME; } catch (_) {} }, ms + 300);
   }
+
+  // If the browser blocks playback, start it on the guest's next tap anywhere.
+  function playOnNextTouch() {
+    const go = () => {
+      ["pointerdown", "touchend", "keydown"].forEach((t) => removeEventListener(t, go, true));
+      if (wantMusic && audio.paused) play();
+    };
+    ["pointerdown", "touchend", "keydown"].forEach((t) => addEventListener(t, go, { capture: true, passive: true }));
+  }
+
   function play() {
-    audio.volume = 0;
-    const p = audio.play();
-    if (p) p.then(() => fadeTo(0.75)).catch(() => setPaused(true));
-    else fadeTo(0.75);
-    setPaused(false);
+    if (audio.readyState === 0 && audio.networkState === 3) audio.load(); // nothing loaded: try again
+    let p;
+    try { p = audio.play(); } catch (e) { p = Promise.reject(e); }
+    if (!p || !p.then) { fadeIn(); return; }
+    p.then(() => { retried = false; fadeIn(); }).catch((err) => {
+      if (!wantMusic) return;
+      if (err && err.name === "NotAllowedError") { playOnNextTouch(); return; }
+      // network hiccup or interrupted load: reload the file once and try again
+      if (!retried) {
+        retried = true;
+        audio.load();
+        audio.addEventListener("canplay", () => { if (wantMusic && audio.paused) play(); }, { once: true });
+      } else playOnNextTouch();
+    });
   }
   function setPaused(paused) {
     musicBtn.classList.toggle("paused", paused);
     musicBtn.setAttribute("aria-pressed", String(!paused));
     musicBtn.setAttribute("aria-label", paused ? "Play music" : "Pause music");
   }
+  // the button always shows what the audio is really doing
+  audio.addEventListener("playing", () => setPaused(false));
+  audio.addEventListener("pause", () => setPaused(true));
+  audio.addEventListener("error", () => { if (wantMusic && gateOpened && !retried) { retried = true; audio.load(); play(); } });
+  // backup for browsers that drop the loop flag
+  audio.addEventListener("ended", () => { if (wantMusic) { audio.currentTime = 0; play(); } });
+
   musicBtn.addEventListener("click", () => {
     if (audio.paused) { wantMusic = true; play(); }
-    else { wantMusic = false; audio.pause(); setPaused(true); }
+    else { wantMusic = false; audio.pause(); }
   });
+  let pausedByHide = false;
   document.addEventListener("visibilitychange", () => {
-    if (document.hidden) audio.pause();
-    else if (wantMusic && gateOpened) play();
+    if (document.hidden) { if (!audio.paused) { pausedByHide = true; audio.pause(); } }
+    else if (pausedByHide && wantMusic && gateOpened) { pausedByHide = false; play(); }
   });
   if ("mediaSession" in navigator) {
     navigator.mediaSession.metadata = new MediaMetadata({

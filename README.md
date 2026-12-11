@@ -10,7 +10,7 @@ A static site with no build step: `index.html`, `style.css`, `script.js` and `as
 
 ## Run it locally
 ```
-python -m http.server 5173
+python tools/serve.py
 ```
 
 ## Music
